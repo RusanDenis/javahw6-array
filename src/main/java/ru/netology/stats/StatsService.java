@@ -2,7 +2,7 @@ package ru.netology.stats;
 
 
 public class StatsService {
-    public long minSales(long[] sales) {
+    public int minSales(long[] sales) {
 
         // минимальный месяц продаж
         int minMonth = 0; // номер месяца с минимальными продажами среди просмотренных ранее
@@ -16,7 +16,7 @@ public class StatsService {
     }
 
     //максимальный месяц
-    public long maxSales(long[] sales) {
+    public int maxSales(long[] sales) {
         int maxMonth = 0;
         for (int i = 0; i < sales.length; i++) {
             if (sales[i] >= sales[maxMonth]) {
@@ -42,10 +42,12 @@ public class StatsService {
     }
 
 
-    public long lowAverageSum(long[] sales) {
+    public int lowAverageSum(long[] sales) {
+
         int countMonth = 0;
+        long avgsum = averageSum(sales);
         for (long sum : sales) {
-            if (sum < averageSum(sales)) {
+            if (sum < avgsum) {
                 countMonth++;
             }
         }
@@ -53,10 +55,11 @@ public class StatsService {
 
     }
 
-    public long maxAverageSum(long[] sales) {
+    public int maxAverageSum(long[] sales) {
         int countmonth = 0;
+        long avgsum=averageSum(sales);
         for (long sale : sales) {
-            if (sale > averageSum(sales)) {
+            if (sale > avgsum) {
                 countmonth++;
 
             }
